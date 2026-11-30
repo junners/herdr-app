@@ -583,7 +583,7 @@ impl AppWindow {
         // GPUI calls this observer after ordinary keys too. Only invalidate
         // the workspace chrome when the visible indicator actually changes.
         let mut prefix_visible = false;
-        cx.observe_pending_input(window, move |_, window, cx| {
+        cx.observe_pending_input(window, move |this, window, cx| {
             let pending = tui_prefix_pending(window);
             if pending {
                 let owner = cx.entity();
@@ -591,6 +591,11 @@ impl AppWindow {
             }
             if pending != prefix_visible {
                 prefix_visible = pending;
+                // Tell mods now, like a focus change: render publishes window()
+                // too, but the mod it refreshes waits for yet another frame.
+                if mods::publish_window(this.window_json(window)) {
+                    this.refresh_snapshot_mods(cx);
+                }
                 cx.notify();
             }
         }).detach();
