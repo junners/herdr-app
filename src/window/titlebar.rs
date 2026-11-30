@@ -95,6 +95,7 @@ impl AppWindow {
             "fullscreen": window.is_fullscreen(),
             "active": self.window_active,
             "prefix_pending": super::tui_prefix_pending(window),
+            "visible": window.is_visible(),
         })
     }
 
