@@ -6463,7 +6463,7 @@ fn shadow(el: Div, s: Option<&str>) -> Div {
 
 fn tui_prefix_pending(window: &Window) -> bool {
     window.pending_input().is_some_and(|input| {
-        input.keystrokes().first().is_some_and(|key| key.unparse() == "ctrl-b")
+        input.keystrokes().first().is_some_and(|key| key.key == "b" && key.modifiers.control && !key.modifiers.alt && !key.modifiers.shift && !key.modifiers.platform)
     })
 }
 
@@ -9619,7 +9619,7 @@ export default class Probe extends View {
             // An exact Ctrl+B binding forces GPUI to start its ordinary timeout.
             app.bind_keys(crate::keys::parse(r#"{"global":{
                 "ctrl-b":"app.prefix_cancel", "ctrl-b z":"pane.zoom"
-            }}"#).unwrap());
+            }}"#, app).unwrap());
             window.draw(app).clear(app);
             assert!(!super::tui_prefix_pending(window));
         });
